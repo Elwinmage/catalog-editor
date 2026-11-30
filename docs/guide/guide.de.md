@@ -68,6 +68,7 @@ Unter der Liste betreffen zwei Bereiche GitHub: die **Anmeldung** und Ihre **Pul
 
 - **Per Suche**: Tippen Sie einen Teil des Namens oder der Kennung. Passt nichts, zeigt die Karte „Nothing here yet“.
 - **Nach Marke**: Im Ausrüstungskatalog sind die Einträge gruppiert (Eheim, Tunze, ohne Marke …). Klicken Sie auf den Pfeil einer Gruppe, um sie zu öffnen.
+- **Nach Bereich**: Im Ausrüstungskatalog sind die Reiter *Categories* und *Tasks* nach Bereich gruppiert (Aquarium, Pool, Home), und eine Aufgabe steht unter der Ausrüstungsart, die sie verlangt. Eine Art für zwei Bereiche erscheint unter beiden; eine von mehreren Arten geteilte Aufgabe steht auf ihrem Bereich, eine bereichsübergreifende unter *Shared*.
 - **Nach Wasserart**: In den ReefTank-Artenkatalogen — **Fische, Korallen, Pflanzen und Wirbellose** — filtern Schaltflächen die Liste: *All waters*, *Marine*, *Freshwater*, *Brackish*. Die Zahl in Klammern ist die Anzahl der Einträge.
 
 ![Fischliste, gefiltert auf Marine](img/en/03-water-filter.png)

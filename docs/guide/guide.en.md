@@ -68,6 +68,7 @@ Under the list, two areas concern GitHub: the **connection** and your **pull req
 
 - **By search**: type part of the name or of the identifier. If nothing matches, the card says "Nothing here yet".
 - **By brand**: in the equipment catalog, entries are grouped (Eheim, Tunze, No brand…). Click a group's arrow to open it.
+- **By scope**: in the equipment catalog, the *Categories* and *Tasks* tabs are grouped by scope (Aquarium, Pool, Home), and a task sits under the kind of equipment asking for it. A kind serving two scopes shows under both; a task several kinds share sits on their scope, and one crossing scopes goes to *Shared*.
 - **By water type**: in the ReefTank species catalogs — **fish, corals, plants and invertebrates** — buttons filter the list: *All waters*, *Marine*, *Freshwater*, *Brackish*. The number in brackets is how many entries it holds.
 
 ![Fish list filtered on Marine](img/en/03-water-filter.png)

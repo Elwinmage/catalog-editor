@@ -160,3 +160,42 @@ def test_read_atlas_needs_a_complete_descriptor_and_a_local_atlas_file(tmp_path)
     assert context.read_atlas(source, "item", "e") is None
     put({k: v for k, v in base.items() if k != "clips"})  # no clips to play
     assert context.read_atlas(source, "item", "e") is None
+
+
+def test_task_tree():
+    """A task hangs under the deepest branch its categories share."""
+    view = {
+        "tasks": {
+            "alone": {},  # one category asks for it
+            "shared_scope": {},  # several categories of one scope
+            "crosses": {},  # several scopes
+            "orphan": {},  # no category at all
+            "scopeless": {},  # a category without scopes
+        },
+        "categories": {
+            "pump": {
+                "scopes": ["pool"],
+                "maintenance": [{"task": "alone"}, {"task": "shared_scope"}],
+            },
+            "filter": {
+                "scopes": ["pool"],
+                "maintenance": [{"task": "shared_scope"}, {"task": "crosses"}],
+            },
+            "boiler": {"scopes": ["home"], "maintenance": [{"task": "crosses"}]},
+            "mystery": {"maintenance": [{"task": "scopeless"}]},
+        },
+        # a model of a brand hangs under the category it is a model of
+        "items": {"acme-1": {"category": "pump", "maintenance": [{"task": "alone"}]}},
+    }
+    assert context.task_tree(view) == {
+        "alone": ["pool", "pump"],
+        "shared_scope": ["pool"],
+        "crosses": [],
+        "orphan": [],
+        "scopeless": [],
+    }
+    # the tree reaches the entries, and only the tasks are given one
+    (task,) = [e for e in context.list_entries(view, "task") if e["id"] == "alone"]
+    assert task["path"] == ["pool", "pump"]
+    assert context.list_entries(view, "category")[0]["path"] is None
+    assert context.list_entries(view, "category")[0]["scopes"] == ["home"]

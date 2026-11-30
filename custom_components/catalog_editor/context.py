@@ -13,7 +13,7 @@ from collections.abc import Mapping
 from pathlib import Path
 from typing import Any, Protocol
 
-from .catalog_pack import KIND_LAYOUT, Layer
+from .catalog_pack import KIND_LAYOUT, Layer, resolve_maintenance
 from .catalog_rules import Context, brand_key
 from .catalogs import EXTERNAL_SECTIONS
 from .const import VIEW_GROUPS, VIEW_KEYS
@@ -197,8 +197,50 @@ def entry_label(kind: str, entry_id: str, data: dict[str, Any]) -> str:
     return entry_id
 
 
+def task_tree(view: dict[str, Any]) -> dict[str, list[str]]:
+    """Where each task of a view sits in the tree the card shows.
+
+    A task is held by the kinds of equipment listing it, so its branch is the
+    deepest one all of them share: `[scope, category]` when one category asks
+    for the task, `[scope]` when several categories of one scope do, and `[]`
+    when the task crosses scopes (sweeping the chimney of a house and of a pool
+    house) or when no category lists it. A model of a brand hangs under the
+    category it is a model of, never under a branch of its own.
+    """
+    uses: dict[str, set[tuple[str, str]]] = {}
+
+    def add(category_id: str, tasks: list[dict[str, Any]]) -> None:
+        category = view.get("categories", {}).get(category_id) or {}
+        for scope in category.get("scopes") or [""]:
+            for entry in tasks:
+                task = str(entry.get("task") or "")
+                if task:
+                    uses.setdefault(task, set()).add((str(scope), category_id))
+
+    for category_id in view.get("categories", {}):
+        add(category_id, resolve_maintenance(view, None, category_id))
+    for item_id, item in view.get("items", {}).items():
+        add(str(item.get("category") or ""), resolve_maintenance(view, item_id, None))
+
+    tree: dict[str, list[str]] = {}
+    for task_id in view.get("tasks", {}):
+        pairs = uses.get(task_id, set())
+        scopes = {scope for scope, _ in pairs}
+        categories = {category for _, category in pairs}
+        if len(scopes) != 1 or not next(iter(scopes)):
+            tree[task_id] = []
+        elif len(categories) == 1:
+            tree[task_id] = [next(iter(scopes)), next(iter(categories))]
+        else:
+            tree[task_id] = [next(iter(scopes))]
+    return tree
+
+
 def list_entries(view: dict[str, Any], kind: str) -> list[dict[str, Any]]:
     """Entries of a kind, to choose from."""
+    # The lists are shown as a tree: a category hangs under its scopes, a task
+    # under the kinds of equipment asking for it (see task_tree).
+    tree = task_tree(view) if kind == "task" else {}
     return [
         {
             "id": entry_id,
@@ -206,6 +248,8 @@ def list_entries(view: dict[str, Any], kind: str) -> list[dict[str, Any]]:
             "source": entry.get("source"),
             "brand": entry.get("brand"),
             "category": entry.get("category"),
+            "scopes": entry.get("scopes"),
+            "path": tree.get(entry_id),
             "water_types": entry.get("water_types"),
             "image": entry.get("image"),
             "thumb": entry.get("thumb"),

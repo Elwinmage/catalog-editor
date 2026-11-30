@@ -68,6 +68,7 @@ Sous la liste, deux zones concernent GitHub : la **connexion** et vos **pull req
 
 - **Par la recherche** : tapez une partie du nom ou de l'identifiant. Si rien ne correspond, la carte affiche « Rien pour l'instant ».
 - **Par la marque** : dans le catalogue d'équipements, les fiches sont rangées en groupes (Eheim, Tunze, Sans marque…). Cliquez sur la flèche d'un groupe pour le déplier.
+- **Par le scope** : dans le catalogue d'équipements, les onglets *Catégories* et *Tâches* sont rangés par scope (Aquarium, Piscine, Maison), et une tâche se trouve sous le genre d'équipement qui la demande. Un genre qui sert deux scopes apparaît sous les deux ; une tâche partagée par plusieurs genres est posée sur leur scope, et une tâche qui traverse les scopes va dans *Communes*.
 - **Par le type d'eau** : dans les catalogues d'espèces ReefTank — **poissons, coraux, plantes et invertébrés** —, des boutons filtrent la liste : *Tous types d'eau*, *Eau de mer*, *Eau douce*, *Eau saumâtre*. Le chiffre entre parenthèses est le nombre de fiches concernées.
 
 ![Liste des poissons filtrée sur Eau de mer](img/fr/03-water-filter.png)

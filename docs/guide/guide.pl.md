@@ -68,6 +68,7 @@ Pod listą dwa obszary dotyczą GitHuba: **połączenie** i Twoje **pull request
 
 - **Wyszukiwarką**: wpisz fragment nazwy lub identyfikatora. Jeśli nic nie pasuje, karta pokaże „Nothing here yet”.
 - **Według marki**: w katalogu wyposażenia wpisy są pogrupowane (Eheim, Tunze, bez marki…). Kliknij strzałkę grupy, aby ją rozwinąć.
+- **Według zakresu**: w katalogu wyposażenia karty *Categories* i *Tasks* są pogrupowane według zakresu (Aquarium, Pool, Home), a zadanie znajduje się pod rodzajem wyposażenia, który go wymaga. Rodzaj służący dwóm zakresom pojawia się w obu; zadanie wspólne dla kilku rodzajów zostaje na ich zakresie, a przechodzące między zakresami trafia do *Shared*.
 - **Według rodzaju wody**: w katalogach gatunków ReefTank — **ryby, koralowce, rośliny i bezkręgowce** — przyciski filtrują listę: *All waters*, *Marine*, *Freshwater*, *Brackish*. Liczba w nawiasie to liczba wpisów.
 
 ![Lista ryb przefiltrowana na Marine](img/en/03-water-filter.png)

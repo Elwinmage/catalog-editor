@@ -68,6 +68,7 @@ Onder de lijst gaan twee gebieden over GitHub: de **verbinding** en uw **pull re
 
 - **Met zoeken**: typ een deel van de naam of de id. Komt niets overeen, dan toont de kaart ‘Nothing here yet’.
 - **Op merk**: in de apparatuurcatalogus zijn de items gegroepeerd (Eheim, Tunze, zonder merk…). Klik op het pijltje van een groep om hem te openen.
+- **Op bereik**: in de apparatuurcatalogus zijn de tabbladen *Categories* en *Tasks* gegroepeerd per bereik (Aquarium, Pool, Home), en een taak staat onder het soort apparatuur dat erom vraagt. Een soort dat twee bereiken dient, staat in beide; een taak die meerdere soorten delen staat op hun bereik, en een taak over bereiken heen gaat naar *Shared*.
 - **Op watertype**: in de ReefTank-soortencatalogi — **vissen, koralen, planten en ongewervelden** — filteren knoppen de lijst: *All waters*, *Marine*, *Freshwater*, *Brackish*. Het getal tussen haakjes is het aantal items.
 
 ![Vissenlijst gefilterd op Marine](img/en/03-water-filter.png)

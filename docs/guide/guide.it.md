@@ -68,6 +68,7 @@ Sotto l'elenco, due aree riguardano GitHub: la **connessione** e le sue **pull r
 
 - **Con la ricerca**: digiti parte del nome o dell'identificatore. Se nulla corrisponde, la scheda mostra «Nothing here yet».
 - **Per marca**: nel catalogo delle attrezzature le voci sono raggruppate (Eheim, Tunze, senza marca…). Faccia clic sulla freccia di un gruppo per aprirlo.
+- **Per ambito**: nel catalogo delle attrezzature le schede *Categories* e *Tasks* sono raggruppate per ambito (Aquarium, Pool, Home), e un'attività sta sotto il tipo di attrezzatura che la richiede. Un tipo che serve due ambiti appare in entrambi; un'attività condivisa da più tipi resta sul loro ambito, e una che attraversa gli ambiti va in *Shared*.
 - **Per tipo d'acqua**: nei cataloghi di specie ReefTank — **pesci, coralli, piante e invertebrati** — dei pulsanti filtrano l'elenco: *All waters*, *Marine*, *Freshwater*, *Brackish*. Il numero tra parentesi è il numero di voci.
 
 ![Elenco dei pesci filtrato su Marine](img/en/03-water-filter.png)

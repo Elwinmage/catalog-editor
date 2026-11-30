@@ -47,6 +47,11 @@
       empty: "Nothing here yet.",
       no_brand: "No brand",
       no_category: "No category",
+      no_scope: "No scope",
+      shared_tasks: "Shared",
+      scope_aquarium: "Aquarium",
+      scope_pool: "Pool",
+      scope_home: "Home",
       not_installed: "This catalog is not downloaded yet.",
       download: "Download",
       refresh_catalog: "Check for updates",
@@ -214,6 +219,11 @@
       empty: "Rien pour l'instant.",
       no_brand: "Sans marque",
       no_category: "Sans catégorie",
+      no_scope: "Sans scope",
+      shared_tasks: "Communes",
+      scope_aquarium: "Aquarium",
+      scope_pool: "Piscine",
+      scope_home: "Maison",
       not_installed: "Ce catalogue n'est pas encore téléchargé.",
       download: "Télécharger",
       refresh_catalog: "Rechercher une mise à jour",
@@ -648,7 +658,7 @@
       const info = (this._s.catalogs || []).find((c) => c.section === section);
       if (info && info.installed) {
         try {
-          if (kind === "item") {
+          if (kind === "item" || kind === "task") {
             const categories = await this.ws("entries", { section, kind: "category" });
             this._catLabels = Object.fromEntries(categories.map((c) => [c.id, c.label]));
           }
@@ -853,6 +863,48 @@
         list.append(el("div", { class: "sub", text: this.t("empty") }));
         return;
       }
+      // Scope (n) > kind of equipment (n) > tasks, the shared ones apart
+      if (s.kind === "task") {
+        const byScope = new Map();
+        for (const entry of shown) {
+          const [scope = "", category = ""] = entry.path || [];
+          if (!byScope.has(scope)) byScope.set(scope, new Map());
+          const byCategory = byScope.get(scope);
+          if (!byCategory.has(category)) byCategory.set(category, []);
+          byCategory.get(category).push(entry);
+        }
+        for (const [scope, byCategory] of this._sortKeys(byScope, (id) => this._scopeLabel(id))) {
+          const body = [];
+          let count = 0;
+          // tasks several kinds of this scope ask for sit on its branch
+          for (const entry of byCategory.get("") || []) body.push(this._entryRow(entry));
+          byCategory.delete("");
+          count += body.length;
+          for (const [category, rows] of this._sortKeys(byCategory, (id) => this._catLabels[id] || id)) {
+            const title = this._catLabels[category] || category;
+            body.push(this._branch(`task/${scope}/${category}`, `${title} (${rows.length})`, rows.map((e) => this._entryRow(e)), needle));
+            count += rows.length;
+          }
+          const title = scope ? this._scopeLabel(scope) : this.t("shared_tasks");
+          list.append(this._branch(`task/${scope}`, `${title} (${count})`, body, needle));
+        }
+        return;
+      }
+      // Scope (n) > kinds of equipment; one serving two scopes shows under both
+      if (s.kind === "category") {
+        const byScope = new Map();
+        for (const entry of shown) {
+          for (const scope of entry.scopes?.length ? entry.scopes : [""]) {
+            if (!byScope.has(scope)) byScope.set(scope, []);
+            byScope.get(scope).push(entry);
+          }
+        }
+        for (const [scope, rows] of this._sortKeys(byScope, (id) => this._scopeLabel(id))) {
+          const title = scope ? this._scopeLabel(scope) : this.t("no_scope");
+          list.append(this._branch(`category/${scope}`, `${title} (${rows.length})`, rows.map((e) => this._entryRow(e)), needle));
+        }
+        return;
+      }
       if (s.kind !== "item" && s.kind !== "supplement" && s.kind !== "water_test") {
         shown.forEach((entry) => list.append(this._entryRow(entry)));
         return;
@@ -871,6 +923,18 @@
         }
         list.append(this._branch(brand, `${brand || this.t("no_brand")} (${entries.length})`, body, needle));
       }
+    }
+
+    // Name of a scope of the catalog ("pool" > "Piscine"), its id when unknown
+    _scopeLabel(scope) {
+      const key = `scope_${scope}`;
+      const label = this.t(key);
+      return label === key ? scope : label;
+    }
+
+    // Entries of a Map sorted by the name of their key; no key goes last
+    _sortKeys(groups, labelOf = (key) => key) {
+      return [...groups.entries()].sort(([a], [b]) => (a === "") - (b === "") || labelOf(a).localeCompare(labelOf(b), undefined, { sensitivity: "base" }));
     }
 
     // Groups by key, sorted by name (labelOf maps a key to the name sorted on); no key goes last

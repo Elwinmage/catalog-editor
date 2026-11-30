@@ -81,8 +81,15 @@ function setup({ language = "en", providers = true, house = false, reeftank = fa
       { id: "tunze-1", label: "Tunze 1", source: "pack", brand: "Tunze", category: "pump" },
       { id: "mine", label: "Mine", source: "user" },
     ],
-    "equipment/task": [{ id: "clean", label: "Clean", source: "pack" }],
-    "equipment/category": [{ id: "heater", label: "Heater", source: "pack" }, { id: "pump", label: "Pump", source: "pack" }],
+    "equipment/task": [
+      { id: "clean", label: "Clean", source: "pack", path: ["aquarium", "heater"] },
+      { id: "rinse", label: "Rinse", source: "pack", path: ["aquarium"] },
+      { id: "sweep", label: "Sweep", source: "pack", path: [] },
+    ],
+    "equipment/category": [
+      { id: "heater", label: "Heater", source: "pack", scopes: ["aquarium"] },
+      { id: "pump", label: "Pump", source: "pack", scopes: ["aquarium", "pool"] },
+    ],
     "supplements/supplement": [
       { id: "a-kh", label: "A KH", source: "pack", brand: "Acme" },
       { id: "a-ca", label: "A Ca", source: "pack", brand: "Acme" },
@@ -304,12 +311,37 @@ test("water tests are grouped by brand", async () => {
   assert.deepEqual(groups.map((g) => g.querySelector("summary").textContent), ["Red Sea (2)"]);
 });
 
-test("categories and tasks are flat lists", async () => {
+test("categories are a tree by scope, a kind serving two shows under both", async () => {
   const { root } = setup();
   await until(() => button(root, "Categories"));
   button(root, "Categories").click();
-  await until(() => root.querySelectorAll(".entry").length === 2);
-  assert.equal(root.querySelectorAll("details.group").length, 0);
+  await until(() => root.querySelectorAll("details.group").length === 2);
+  const scopes = [...root.querySelectorAll(".list > details.group")];
+  assert.deepEqual(
+    scopes.map((s) => s.querySelector(":scope > summary").textContent),
+    ["Aquarium (2)", "Pool (1)"],
+  );
+  assert.match(scopes[1].textContent, /Pump/);
+});
+
+test("tasks are a tree: scope, then kind of equipment, shared ones apart", async () => {
+  const { root } = setup();
+  await until(() => button(root, "Tasks"));
+  button(root, "Tasks").click();
+  await until(() => root.querySelectorAll("details.group").length === 3);
+  const scopes = [...root.querySelectorAll(".list > details.group")];
+  assert.deepEqual(
+    scopes.map((s) => s.querySelector(":scope > summary").textContent),
+    ["Aquarium (2)", "Shared (1)"],
+  );
+  // the kind of equipment asking for the task is a branch under its scope;
+  // a task several kinds of the scope share sits on the scope itself
+  assert.deepEqual(
+    [...scopes[0].querySelectorAll(":scope > details > summary")].map((x) => x.textContent),
+    ["Heater (1)"],
+  );
+  assert.match(scopes[0].querySelector(":scope > .entry").textContent, /Rinse/);
+  assert.match(scopes[1].textContent, /Sweep/);
 });
 
 test("a catalog not downloaded offers to download it", async () => {

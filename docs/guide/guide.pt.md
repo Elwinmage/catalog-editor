@@ -68,6 +68,7 @@ Sob a lista, duas zonas dizem respeito ao GitHub: a **ligação** e os seus **pu
 
 - **Pela pesquisa**: escreva parte do nome ou do identificador. Se nada corresponder, o cartão mostra «Nothing here yet».
 - **Pela marca**: no catálogo de equipamentos, as fichas estão agrupadas (Eheim, Tunze, sem marca…). Clique na seta de um grupo para o abrir.
+- **Pelo âmbito**: no catálogo de equipamentos, os separadores *Categories* e *Tasks* estão agrupados por âmbito (Aquarium, Pool, Home), e uma tarefa fica sob o tipo de equipamento que a pede. Um tipo que serve dois âmbitos aparece nos dois; uma tarefa partilhada por vários tipos fica no seu âmbito, e uma que atravessa âmbitos vai para *Shared*.
 - **Pelo tipo de água**: nos catálogos de espécies do ReefTank — **peixes, corais, plantas e invertebrados** — botões filtram a lista: *All waters*, *Marine*, *Freshwater*, *Brackish*. O número entre parênteses é a quantidade de fichas.
 
 ![Lista de peixes filtrada por Marine](img/en/03-water-filter.png)
