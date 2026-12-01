@@ -1,4 +1,26 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="custom_components/catalog_editor/brand/dark_logo.png">
+    <img src="custom_components/catalog_editor/brand/logo.png" alt="Catalog editor" width="420">
+  </picture>
+</p>
+
 # Catalog editor
+
+[![GH-release](https://img.shields.io/github/v/release/Elwinmage/catalog-editor.svg?style=flat-square)](https://github.com/Elwinmage/catalog-editor/releases)
+[![GH-last-commit](https://img.shields.io/github/last-commit/Elwinmage/catalog-editor.svg?style=flat-square)](https://github.com/Elwinmage/catalog-editor/commits/main)
+[![CI](https://img.shields.io/github/actions/workflow/status/Elwinmage/catalog-editor/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/Elwinmage/catalog-editor/actions/workflows/ci.yml)
+[![Marketplace Badge](https://img.shields.io/badge/Marketplace-Custom-41BDF5.svg?style=flat-square)](https://github.com/Elwinmage/catalog-editor)
+
+**Supported languages:**
+[<img src="https://flagcdn.com/48x36/fr.png" width="24" height="18" alt="Français" />](docs/readme/README.fr.md)
+[<img src="https://flagcdn.com/48x36/gb.png" width="24" height="18" alt="English" />](README.md)
+[<img src="https://flagcdn.com/48x36/es.png" width="24" height="18" alt="Español" />](docs/readme/README.es.md)
+[<img src="https://flagcdn.com/48x36/de.png" width="24" height="18" alt="Deutsch" />](docs/readme/README.de.md)
+[<img src="https://flagcdn.com/48x36/pl.png" width="24" height="18" alt="Polski" />](docs/readme/README.pl.md)
+[<img src="https://flagcdn.com/48x36/pt.png" width="24" height="18" alt="Português" />](docs/readme/README.pt.md)
+[<img src="https://flagcdn.com/48x36/it.png" width="24" height="18" alt="Italiano" />](docs/readme/README.it.md)
+[<img src="https://flagcdn.com/48x36/nl.png" width="24" height="18" alt="Nederlands" />](docs/readme/README.nl.md)
 
 A Home Assistant integration to add and edit entries of the
 [ReefTech catalog](https://github.com/Elwinmage/reeftech-catalog) (equipment,
@@ -14,6 +36,10 @@ An entry you save is written in the **user layer shared by every integration
 reading the catalog** (`<config>/reeftech_catalog/user/<section>/`): it is
 usable at once, without waiting for a release. Contributing it to the catalog
 itself (a pull request) comes on top of that.
+
+<p align="center">
+  <img src="docs/guide/img/en/02-home.png" alt="The catalog editor card: the list of the entries of a catalog" width="640">
+</p>
 
 ## User guide
 
